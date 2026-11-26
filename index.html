@@ -1212,7 +1212,9 @@ const VOLUMES = [
   {m:"ses", code:"SES", n:"P", t:"Programme de l'année", ch:"sesM", id:"1MVa1B9teMl7gJzxuga_O5yekOX0K3CXOwMaZCougksk", w:40, h:214},
   {m:"ses", code:"SES", n:"04", t:"Les sources de la croissance économique", ch:"ses2", id:"1k7zvFxkZKCnzzgxzDOKyogz3kKyuU4NiHF9Gwdat_Q0", w:64, h:254, q:"ses4"},
   {m:"ses", code:"SES", n:"05", t:"Les fondements du commerce international", ch:"ses3", id:"12ayT7RaRbkvODLpXfbTkpU7_G4ENODZgXGWJhJsuALA", w:50, h:240, q:"ses5"},
+  {m:"ses", code:"SES", n:"06", t:"L'engagement politique dans les sociétés démocratiques", ch:"ses4", id:"11bmCexhEaZjqZ90K0SPpZ1HD5472CHKpg46RIiIvOp8", w:54, h:244},
   {m:"hggsp", code:"HGGSP", n:"01", t:"Environnement, entre exploitation et protection", ch:"hggsp5", id:"1pQu0DYhwBwF27OJNLD8gnEqw-c2dsZ-I4gY8Kbkd1hE", p:"intro", w:84, h:270, q:"hggsp1"},
+  {m:"hggsp", code:"HGGSP", n:"04", t:"Faire la guerre, faire la paix : formes de conflits et modes de résolution", ch:"hggspT2", id:"1FSoRZoFGAfcBVupR-yLsxPhJu1ysPMPiqP-iT14Ygkg", w:60, h:252},
   {m:"hggsp", code:"HGGSP", n:"M", t:"Méthodologie du bac", ch:"hggspM", id:"17y4Sf192M_g_H34-NaoX4DzNySR0dOh8GkDV60YVVEQ", w:52, h:228},
   {m:"hggsp", code:"HGGSP", n:"P", t:"Programme de l'année", ch:"hggspM", id:"1dviXGbJuJtNbArI_yOa1s4zggFRiITI4HhdS7b2bED8", w:38, h:214},
   {m:"hg", code:"HG", n:"01", t:"Les espaces maritimes, une approche géostratégique", ch:"hgG1", id:"1YgKTKee96cDN6otOcB5dAcaOCzGaBSn0alpW7k7Fgiw", p:"p1", w:62, h:256, q:"hg1"},
@@ -1224,7 +1226,7 @@ const VOLUMES = [
   {m:"hg", code:"HG", n:"03", t:"Mers et océans, des réserves de ressources", ch:"hgG1", id:"1JgN_HnLEbwlA7MzfnHbV6IB31kQPjVlvXGjfismhLQw", p:"p2", w:56, h:250, q:"hg3"},
   {m:"hggsp", code:"HGGSP", n:"02", t:"Climat et coopération internationale", ch:"hggsp5", id:"1iE_wulFmRP90nk-gAes0jOjzrP0vam7xN7fW1Tdc-qo", p:"axe2", w:70, h:262, q:"hggsp2"},
   {m:"hggsp", code:"HGGSP", n:"03", t:"Étude conclusive : les États-Unis et la question environnementale", ch:"hggsp5", id:"1DihxDZyVKMEwknf5qnBOVk-d0053VaQjyaKH3-5X_Bg", p:"usa", w:66, h:258, q:"hggsp3"},
-  {m:"ang", code:"ANG", n:"02", t:"When Fantasy Becomes Reality", ch:"ang2", id:"1K1cJtlw7wOUwQf7hV778h7TluRR328ummEnAENGzB6k", w:38, h:200},
+  {m:"ang", code:"ANG", n:"02", t:"When Fantasy Becomes Reality", ch:"ang2", id:"1NPxuSIt_qN_A_JIQGaR2SBVoh0O8Q1Kj53iCG_03yNw", w:38, h:200},
   {m:"es", code:"SCI", n:"01", t:"L'alternateur", ch:"es2a", id:"1pMahzoxQERFBPmBitIdrIyXmbs5aJfw-ff9UKp26rUU", w:52, h:246, q:"es1"},
   {m:"es", code:"SCI", n:"M", t:"Méthodologie et conseils", ch:"esM", id:"10A8cVoYyGas_24sLK-CGt7k9_49p5avraBzbHpMoVSk", w:50, h:226},
   {m:"droit", code:"DROIT", n:"01", t:"Qu'est-ce que le droit ?", ch:"droitI1", id:"1XvLtjtlXgp-yRufG-cr87xN8GyvcmwVH1PDNm227uPI", w:62, h:254, q:"droit1"},
@@ -1241,6 +1243,16 @@ const VOLUMES = [
 ];
 
 const COURS = [
+  ["2026-11-26","ang","AI in education : la classe sans professeur","1oNRuVocfkxbovl_TuOWtNznI3KU8VECRqkvkA0ihFxI","ang2"],
+  ["2026-11-26","philo","Chantre et étiquettes","1hxI96jVvKBpQOCP82bYe0aasmk93Fvp_c10MZCpiyTg","philoLois"],
+  ["2026-11-26","ses","Les variables sociodémographiques de l'engagement politique","15Havq0qDNJsJKcx-tJRvG-HVaT6ftApiULIoLfubJ8Y","ses4"],
+  ["2026-11-25","hggsp","Conflictualité, conflit armé, guerre, régulation et résolution des conflits","1tjKmRvcO5jDOymYR-4nKjKwX8nvB0wjtl1d2Me0BLd8","hggspT2"],
+  ["2026-11-23","ses","L'engagement politique : paradoxe de l'action collective et structure des opportunités politiques","1BoTe7Pw67H47Irr5j23l6tTJWzM88xYzGOXWFETLZgs","ses4"],
+  ["2026-11-23","hggsp","Faire la guerre, faire la paix : qu'est-ce qu'un conflit ?","1bk1sekDkvdDWpRhQge6LYG6StiihGfIM35bTFS9FL58","hggspT2"],
+  ["2026-11-20","ses","Les formes de l'engagement politique","11eyhLMTFoHs7dpSuha6TDfQ1UZCdjiNBWIvdVacMKAk","ses4"],
+  ["2026-11-20","hg","Travail à rendre : le pogrom de novembre 1938","1s0mIF9kOV8Ayf1RLQwEgHz00sdDZxgMdhYyR050oS4w","hgH2"],
+  ["2026-11-19","philo","Du signe au symbole","1GwhRjJiVaxzT832wTy2Dh_L4wfZw7fuudX-6M9oAjvA","philoLois"],
+  ["2026-11-19","ang","Artificial intelligence : les origines de l'IA (Turing et les pionniers)","1FEzgOpjFoGg9ULeFqfzyyySrrImjgcxYOwlZJr-7QjQ","ang2"],
   ["2026-11-17","hg","Hitler et Mussolini : accès au pouvoir, propagande et culte du chef","10kcFXP01kbCRYze1f7pwMJcg6JEDTtX3YoMIKE0oSBE","hgH2"],
   ["2026-11-16","ses","Chapitre 3 : plan du chapitre (spécialisation, stratégies des FMN, effets sur les inégalités)","1rjZ_7uCi8Ot3dzvc_0xQBBpCbd-k6z6KD_iPZEoVUT4","ses3"],
   ["2026-11-13","ses","Dissertation : les effets du commerce international sur les inégalités (plan AEI)","14Ks2lEIloKghyFP0oTSg4iPzsczhMJdma4-wEqkQWKA","ses3"],
@@ -1292,6 +1304,7 @@ const COURS = [
 /* Nouveautés du site : une entrée par mise à jour poussée en ligne, la plus récente en premier.
    Enrichi à chaque push (demande d'Adam du 29/09/2026). */
 const NOUVEAUTES = [
+  {d:"2026-11-26", t:"Deux nouveaux chapitres et dix nouveaux cours", body:"Le chapitre 4 de SES (l'engagement politique) et le Thème 2 d'HGGSP (faire la guerre, faire la paix) font leur apparition, chacun avec sa fiche et ses premiers cours. S'ajoutent aussi les cours de philo du 19 et du 26 novembre, ceux d'anglais sur l'intelligence artificielle (19 et 26 novembre) et le travail d'histoire du 20 novembre sur le pogrom de novembre 1938. La fiche d'anglais du chapitre 2 est mise à jour."},
   {d:"2026-11-18", t:"Nouveaux cours et fiches mises à jour", body:"Cinq cours s'ajoutent : deux de philosophie (la synthèse en dissertation, puis le langage et ses limites), deux de SES (le sujet de dissertation sur le commerce international et les inégalités, puis le plan du chapitre 3) et un d'histoire sur Hitler et Mussolini. Les fiches du chapitre 3 de SES et des régimes totalitaires sont remplacées par des versions plus complètes, et une première fiche de philosophie (la dissertation et le langage) apparaît."},
   {d:"2026-11-12", t:"Cours rangés par partie, histoire séparée de la géo", body:"Dans les gros chapitres (HGGSP, SES chapitre 1, géographie), chaque partie est un bloc replié avec sa fiche en tête, puis ses cours dans l'ordre ; seule la partie en cours est ouverte. Les séances « suite » sont marquées. Histoire-Géo se divise en Géographie et Histoire (crise de 1929, régimes totalitaires). La philo est un seul fil de cours au lieu d'un dossier « à classer ». Les cours du 4 au 10 novembre sont en ligne."},
   {d:"2026-11-09", t:"Quatre cours quasi vides retirés", body:"Quatre cours qui ne contenaient presque rien (une question sans réponse, quelques lignes) ont été retirés de la liste : le cas des ports chinois du 16 septembre, la vidéo de Greta Thunberg du 10 septembre, les ressources halieutiques du 25 septembre et l'alternateur du 25 septembre. Le reste du contenu est inchangé."},
@@ -1332,9 +1345,11 @@ const CHAPITRES = {
     {k:"ses1", dir:"1EfwKZw5swvBA2Ga7eDqh7vB-4iYvjhM9", n:"Chapitre 1", sub:"Sociologie", t:"Comment est structurée la société française actuelle ?", parts:[["p1", "Partie I · Les analyses de la structure sociale"], ["p2", "Partie II · Facteurs et évolutions de la structure sociale"]]},
     {k:"ses2", dir:"1ZSUI5JiIzowv6OMkUc2CugqqCTXegjwS", n:"Chapitre 2", sub:"Économie", t:"Quelles sont les sources et les défis de la croissance économique ?"},
     {k:"ses3", dir:"12CRFYBt7G5US2dl35S9SGL-12Eq0E3CV", n:"Chapitre 3", sub:"Économie", t:"Quels sont les fondements du commerce international et l'internationalisation de la production ?"},
+    {k:"ses4", dir:"1g4of5n6g0PUWbUXRTKygtzXS3cz34VBn", n:"Chapitre 4", sub:"Science politique", t:"Comment expliquer l'engagement politique dans les sociétés démocratiques ?"},
     {k:"sesM", dir:"1yzhs8aHQa3i9A74BX8CIDabuo8Y9Hqpn", n:"Méthode", t:"Méthode du bac, programme et rentrée"}],
   hggsp:[
     {k:"hggsp5", dir:"1L6T1fjnZrR_AgNWQCNaltUhY8-uFf3Y7", n:"Thème 5", t:"L'environnement, entre exploitation et protection : un enjeu planétaire", parts:[["intro", "Introduction"], ["axe1", "Axe 1 · Exploiter, préserver et protéger"], ["axe2", "Axe 2 · La maîtrise du changement climatique"], ["usa", "Étude conclusive · Les États-Unis et la question environnementale"]]},
+    {k:"hggspT2", dir:"1Y3iDiSUR4lkC5rfwObbavVZCXeo69Y5p", n:"Thème 2", t:"Faire la guerre, faire la paix : formes de conflits et modes de résolution"},
     {k:"hggspM", dir:"1cNpZBl1MD1biVUHt0dOdfEIbdpn04IlC", n:"Méthode", t:"Méthode du bac, programme et rentrée"}],
   hg:[
     {k:"hgG1", grp:"Géographie", dir:"1vFGJgo_GiN9voUqgrPJtPad5zC9y4UTn", n:"Géographie · Thème 1", t:"Mers et océans : au cœur de la mondialisation", parts:[["p1", "1 · Les espaces maritimes, une approche géostratégique"], ["p2", "2 · Des réserves de ressources qui polarisent des flux"]]},
