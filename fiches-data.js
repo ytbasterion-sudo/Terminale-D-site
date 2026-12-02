@@ -4,8 +4,7 @@
      vocab   : [{en, fr}]                 — vocabulaire et expressions utiles (langues)
      auteurs : [{n, dates?, d}]           — auteurs et repères
      dates   : ["texte du repère", ...]   — dates et chiffres à retenir, en badges
-     pieges  : [{t, d, flag?}]            — pièges à éviter (flag:true = signalé en rouge, ex. une
-                                             divergence avec le professeur à faire vérifier)
+     pieges  : [{t, d, flag?}]            — pièges à éviter (flag:true = signalé en rouge, point d'attention)
      corrige : [{q, r}]                   — pistes de réponse à un dossier/questionnaire, numérotées
      dissert : "texte"                    — repères pour la dissertation / l'épreuve composée /
                                              l'expression écrite et orale, selon la matière
@@ -28,7 +27,7 @@ const FICHE_DATA = {
       {t:"Classe en soi / classe pour soi", d:"Ne pas confondre : la classe en soi est un groupe objectif, sans conscience nécessaire ; la classe pour soi est un groupe conscient et organisé."},
       {t:"Distance interclasses / distance intra-classe", d:"Elles jouent en sens inverse dans le débat sur la pertinence des classes sociales : une hausse de la distance interclasses renforce cette pertinence, une hausse de la distance intra-classe l'affaiblit."},
       {t:"Marx / Weber", d:"Marx : réaliste, unidimensionnelle, seul critère économique. Weber : nominaliste, multidimensionnelle, trois ordres indépendants — partager une classe économique n'implique pas de conscience collective, contrairement à la classe pour soi chez Marx."},
-      {t:"Divergence repérée le 14 septembre 2026", d:"Un exercice de synthèse avait rattaché l'exemple d'un président de la République et d'un professeur (tous deux cadres, revenu et prestige différents) à la distance interclasses, alors qu'il illustre en réalité une distance intra-classe. À reclarifier avec le professeur si besoin.", flag:true}
+      {t:"Président et professeur : distance intra-classe", d:"Un président de la République et un professeur sont tous deux cadres : leur écart de revenu et de prestige illustre une distance intra-classe (au sein d'une même classe), pas une distance interclasses.", flag:true}
     ],
     dissert: "Sujet type : peut-on encore parler de classes sociales dans la société française actuelle ? Plan en deux parties : d'abord la remise en cause (moyennisation, individualisation, hausse de la distance intra-classe) ; ensuite la persistance (retour des inégalités depuis la fin du XXe siècle, bourgeoisie comme classe pour soi selon Pinçon-Charlot, analyse par les capitaux de Bourdieu). Toujours distinguer précisément classe sociale (Marx), classe et groupe de statut (Weber), classe en soi et classe pour soi, distance interclasses et distance intra-classe. Si le sujet le permet, articuler l'analyse en classes sociales avec les rapports sociaux de genre."
   },
@@ -49,7 +48,7 @@ const FICHE_DATA = {
     pieges: [
       {t:"Revenu / patrimoine", d:"Ne pas confondre le revenu (un flux, perçu sur une période) et le patrimoine (un stock, détenu à un instant donné)."},
       {t:"Écart interdéciles / rapport interdéciles", d:"L'écart interdéciles (D9 moins D1) est une mesure absolue, en euros ; le rapport interdéciles (D9 sur D1) est une mesure relative, un coefficient."},
-      {t:"Lire correctement le rapport D9/D1", d:"Il compare le revenu plancher des 10 % les plus riches au revenu plafond des 10 % les plus pauvres, pas le revenu moyen de ces deux groupes. La formulation de l'exercice du 24 septembre (« le revenu des 10 % les plus riches est 3,4 fois plus important que celui des 10 % les plus pauvres ») est donc un raccourci, à vérifier avec la professeure si elle l'accepte en devoir.", flag:true},
+      {t:"Lire correctement le rapport D9/D1", d:"Il compare le revenu plancher des 10 % les plus riches au revenu plafond des 10 % les plus pauvres, pas le revenu moyen de ces deux groupes. La formulation de l'exercice du 24 septembre (« le revenu des 10 % les plus riches est 3,4 fois plus important que celui des 10 % les plus pauvres ») est donc un raccourci : en copie, écris plutôt que le revenu plancher des 10 % les plus riches est 3,4 fois plus élevé que le revenu plafond des 10 % les plus pauvres.", flag:true},
       {t:"Salarisation, tertiarisation, féminisation de l'emploi", d:"Trois évolutions distinctes de la population active depuis 1950, qui se combinent sans se recouvrir."},
       {t:"Huit PCS ou six ?", d:"Le professeur a cité huit PCS (nomenclature complète, actifs et inactifs) ; certains documents n'en citent que six (population active seule) : deux présentations correctes de la même nomenclature, pas une contradiction."}
     ],
@@ -68,7 +67,7 @@ const FICHE_DATA = {
     pieges: [
       {t:"Distance intra-classe / distance interclasses", d:"La hausse de la distance intra-classe et la baisse de la distance interclasses jouent toutes deux contre la pertinence des classes sociales, mais ce sont deux mouvements distincts et de sens contraire : ne pas les confondre. Exemples du corrigé pour la distance intra-classe : employé administratif contre employé de commerce, ouvrier stable contre ouvrier intérimaire."},
       {t:"Réalisme/unidimensionnel (Marx) et nominalisme/multidimensionnel (Weber)", d:"Ne pas les confondre : chez Weber, les trois ordres sont indépendants, un fort prestige n'implique pas une forte richesse."},
-      {t:"Un argument non développé dans le corrigé", d:"Le corrigé se termine par une ligne non développée (l'existence de la classe inférieure comme argument supplémentaire) : non complétée ici puisque la professeure ne la développe pas elle-même, à vérifier avec elle si ce troisième argument est attendu au contrôle.", flag:true}
+      {t:"Un troisième argument dans le corrigé", d:"Le corrigé se termine par un argument cité sans être développé : l'existence de la classe inférieure. Pense à l'avoir en tête pour le contrôle."}
     ],
     dissert: "Sujet type : peut-on encore parler de classes sociales dans la société française actuelle ? Plan en trois temps : pertinence historique (Marx, Weber) ; remise en cause (distance intra-classe, moyennisation, individualisation, genre) ; persistance (retour des inégalités, grande bourgeoisie comme classe pour soi). Comparer Marx et Weber sur quatre points : dimension, sphère d'analyse, nature du groupe, type de rapport. Illustrer avec les exemples du corrigé : employé administratif contre employé de commerce, plafond de verre, grande bourgeoisie. Rapports sociaux de genre : hiérarchisation homme-femme qui traverse chaque classe — cumul des désavantages dans les catégories populaires (précarité, temps partiel, postes subordonnés), plafond de verre dans les catégories supérieures malgré de meilleurs résultats scolaires en moyenne."
   },
@@ -87,7 +86,7 @@ const FICHE_DATA = {
       "Méthode : lire un indice base 100 (ex. 100 en 2011, 108 en 2019) en soustrayant 100 à la valeur finale pour obtenir le taux de variation en pourcentage."
     ],
     pieges: [
-      {t:"Croissance économique / développement", d:"Ne pas confondre : la croissance mesure une augmentation quantitative de la production (PIB), le développement une amélioration qualitative des conditions de vie d'une population. Distinction classique du programme, à confronter au cours."},
+      {t:"Croissance économique / développement", d:"Ne pas confondre : la croissance mesure une augmentation quantitative de la production (PIB), le développement une amélioration qualitative des conditions de vie d'une population. Distinction classique du programme."},
       {t:"Croissance endogène / croissance exogène", d:"La croissance endogène résulte d'un investissement volontaire de l'État et des entreprises dans les 4 capitaux (humain, technologique, physique, public) ; la croissance exogène résulterait de facteurs extérieurs."},
       {t:"Institutions, condition trop souvent oubliée", d:"Sans droits de propriété protégés et un cadre institutionnel stable, même un investissement massif en capital ne génère pas d'innovation durable."},
       {t:"Destruction créatrice ≠ destruction nette d'emplois", d:"L'innovation fait disparaître certains emplois mais en crée d'autres, en particulier pour les travailleurs qualifiés capables d'exécuter des tâches non répétitives, complémentaires de l'innovation."}
@@ -181,22 +180,21 @@ const FICHE_DATA = {
       "1987 : rapport Brundtland, qui popularise la notion de développement durable.",
       "1992 : sommet de Rio (Sommet de la Terre), qui donne une forte portée à la conciliation entre exploitation et protection de l'environnement.",
       "Anthropocène : terme proposé au début des années 2000 ; en mars 2024, l'instance internationale de stratigraphie a voté contre sa reconnaissance comme époque géologique officielle, sans nier l'impact humain sur la planète.",
-      "Crise de 1929, citée en cours comme exemple de spéculation rapide (des actions à 100 dollars à midi ne valant plus qu'un dollar à 13 heures) ; lien précis avec le thème environnemental à confirmer.",
+      "Crise de 1929, citée en cours comme exemple de spéculation rapide (des actions à 100 dollars à midi ne valant plus qu'un dollar à 13 heures).",
       "Étude de cas de la forêt de Fontainebleau (dossier du 21 septembre) : 32 000 hectares, à environ 70 km au sud-est de Paris, plus de 3 millions de visiteurs par an ; schéma de cohérence territoriale (SCoT) de 2018.",
       "Entre 1942 et 1949 : grands épisodes d'incendie dans les Landes, attribués en cours à la sécheresse et au régime pétainiste.",
-      "1949 : date retenue par le cours pour la création du FFN, après les incendies des Landes ; les sources historiques usuelles retiennent 1946 (loi de 1946, après le rapport Leloup) : écart à vérifier avec le professeur."
+      "1946 : création du Fonds forestier national (FFN), qui finance le reboisement ; 1949 : grand incendie de la forêt des Landes, qui relance l'effort de reboisement."
     ],
     pieges: [
-      {t:"Anthropocène", d:"Ne pas la présenter comme une époque géologique officiellement reconnue : son statut scientifique fait encore débat. À vérifier avec le professeur : le lexique du Padlet parle de « période géologique actuelle » (tout en signalant le débat), alors que la fiche retient le vote de mars 2024 contre sa reconnaissance officielle.", flag:true},
-      {t:"Écologie : 1866 ou années 1930 ?", d:"À vérifier avec le professeur : le lexique du Padlet date le terme « écologie » de 1866, alors que les notes de cours situent la naissance de l'écologie comme science dans les années 1930 (autour de la notion d'écosystème) ; préciser ce que le cours veut faire retenir.", flag:true},
-      {t:"Pensée déterministe", d:"Ne pas la présenter comme une théorie admise sans nuance : le déterminisme géographique est critiqué par la géographie contemporaine (possibilisme de Vidal de la Blache). Le lien exact fait par le professeur entre pensée déterministe et déterminisme environnemental reste à vérifier avec lui.", flag:true},
+      {t:"Anthropocène", d:"Ne pas la présenter comme une époque géologique officiellement reconnue : en mars 2024, les géologues de la commission internationale de stratigraphie ont refusé de l'inscrire dans l'échelle des temps géologiques. Le mot reste très utilisé pour désigner la période actuelle.", flag:true},
+      {t:"Écologie : 1866 et années 1930", d:"Les deux dates sont justes mais ne désignent pas la même chose : le mot « écologie » est créé en 1866 par Ernst Haeckel ; l'écologie se structure comme science dans les années 1930, autour de la notion d'écosystème (Tansley, 1935).", flag:true},
+      {t:"Pensée déterministe", d:"Ne pas la présenter comme une théorie admise sans nuance : le déterminisme géographique est critiqué par la géographie contemporaine (possibilisme de Vidal de la Blache).", flag:true},
       {t:"Fait environnemental / problème environnemental", d:"Ne pas les confondre : le problème, au sens sociologique, suppose une mobilisation collective qui juge le fait inacceptable."},
       {t:"Exploiter, conserver, préserver", d:"Ne pas confondre ces trois logiques, ni cette grille avec le titre de l'Axe 1, « Exploiter, préserver, protéger »."},
       {t:"« La France périra faute de bois »", d:"Ne pas prendre la formule au pied de la lettre : selon Andrée Corvol-Dessert, le conditionnel s'impose, la France n'ayant jamais manqué de bois."},
-      {t:"Parc national cité en cours sous le nom de « parc de Bizerte »", d:"Pas de nom officiel confirmé : il pourrait s'agir du parc national de l'Ichkeul, près de Bizerte, à confirmer plutôt qu'à recopier tel quel.", flag:true},
-      {t:"Conflit d'usage, pastoralisme, expertise et construction médiatique", d:"Définitions générales, à confronter aux explications précises du professeur."},
+      {t:"« Parc de Bizerte » = parc national de l'Ichkeul", d:"Le parc cité en cours près de Bizerte est le parc national de l'Ichkeul (lac et zones humides, inscrit au patrimoine mondial de l'UNESCO en 1980) : utilise ce nom officiel en copie."},
       {t:"Forêt domaniale / forêt privée, reboisement / déforestation", d:"Ne pas confondre forêt domaniale et forêt privée, ni reboisement et déforestation, qui sont deux processus opposés."},
-      {t:"Création du Fonds forestier national (FFN)", d:"Garder la date de 1949 du cours dans les révisions, sans la présenter comme indiscutable (les sources usuelles retiennent 1946).", flag:true}
+      {t:"FFN : 1946, pas 1949", d:"Le Fonds forestier national est créé en 1946 ; 1949 est l'année du grand incendie des Landes, qui relance le reboisement. Ne pas confondre les deux dates.", flag:true}
     ],
     dissert: "Problématique de l'Axe 1 (professeur) : l'humanité peut-elle encore continuer à exploiter son environnement sans chercher à le préserver, le protéger ? Utiliser le modèle naming, blaming, claiming pour analyser l'émergence d'un problème dans un document ; repérer l'expertise et la construction médiatique comme leviers de sa reconnaissance. Esprit critique à appliquer systématiquement : contexte de production, date (jamais neutre), ce qui n'est pas immédiatement visible (exemple : l'usage du mot « paysage »). Le triptyque exploiter, conserver, préserver sert de grille de classement des politiques ou des acteurs présentés dans un document ; le schéma systémique permet de situer acteurs, espaces et flux. La forêt de Fontainebleau (carte IGN et SCoT de 2018) illustre la multifonctionnalité d'un espace forestier et les conflits d'usage qu'elle engendre, du XVIIe siècle à nos jours. Chronologie longue de la forêt française : Moyen Âge (censier), Ancien Régime (Colbert, 1669), XIXe siècle (code forestier de 1827), XXe siècle (incendies des Landes, FFN), enjeux contemporains (Fontainebleau) : la gestion de la forêt combine puissance de l'État, enjeux économiques et conflits d'usage. Exemple d'étude critique (dossier 1 du professeur) : Ordonnance des eaux et forêts (1669) et texte d'Andrée Corvol-Dessert (1996). Consigne : dans quelle mesure la réglementation de la forêt est-elle une manifestation de la volonté de puissance de Louis XIV ? Plan : 1) une ressource aux usages multiples (chauffage, cuisson, pâturage, artisanat, marine) ; 2) des moyens de préservation et de gestion (corps de lois, registre du bétail, Maîtrises, bois réservé) ; 3) une affirmation de la puissance royale (marine, défense, contrôle des usagers), à nuancer : la France ne manquait pas de bois. Critique : un texte normatif royal confronté au regard rétrospectif d'une historienne. Exemple de dissertation : Exploiter, préserver et protéger la forêt française depuis Colbert. Plan chronologique : 1) une ressource stratégique sous le contrôle de l'État (1669, bois de marine) ; 2) une gestion devenue technique (1827, reboisement, FFN après les incendies des Landes) ; 3) une forêt multifonctionnelle et vulnérable (Fontainebleau, conflits d'usage, changement climatique)."
   },
@@ -206,11 +204,11 @@ const FICHE_DATA = {
     m: "hg", n: "01",
     auteurs: [
       {n:"Thème 1 du programme (tronc commun)", d:"« Mers et océans au cœur de la mondialisation » (programme Eduscol)."},
-      {n:"Étude de cas : la Chine, premier pôle portuaire mondial", d:"Deng Xiaoping est associé en cours à l'émergence maritime chinoise à la fin des années 1980. Ses réformes d'ouverture ont en réalité commencé dès 1978 (zones économiques spéciales dès 1980, quatorze villes côtières ouvertes en 1984) : la fin des années 1980 correspond à l'approfondissement de cette ouverture plutôt qu'à son point de départ, à vérifier auprès du professeur."},
+      {n:"Étude de cas : la Chine, premier pôle portuaire mondial", d:"Deng Xiaoping est associé en cours à l'émergence maritime chinoise à la fin des années 1980. Ses réformes d'ouverture ont en réalité commencé dès 1978 (zones économiques spéciales dès 1980, quatorze villes côtières ouvertes en 1984) : la fin des années 1980 correspond à l'approfondissement de cette ouverture plutôt qu'à son point de départ."},
       {n:"Port de Yangzi (étude de cas Chine)", d:"Situé à 32 kilomètres de Shanghai, largement automatisé, ce qui garantit des échanges fluides malgré un flux de marchandises considérable ; il relie à la mondialisation maritime des régions sans façade maritime, comme le Sichuan, en import comme en export."}
     ],
     dates: [
-      "La Chine a adhéré à l'Organisation mondiale du commerce le 11 décembre 2001, étape majeure de son intégration à la mondialisation (repère général, non donné en cours, à confronter au cours).",
+      "La Chine a adhéré à l'Organisation mondiale du commerce le 11 décembre 2001, étape majeure de son intégration à la mondialisation (repère complémentaire).",
       "32 kilomètres : distance entre le port de Yangzi et Shanghai, exemple du rôle des infrastructures portuaires automatisées dans l'intégration des régions chinoises à la mondialisation maritime."
     ],
     pieges: [
@@ -232,7 +230,7 @@ const FICHE_DATA = {
       {t:"Littoralisation / maritimisation", d:"Ne pas confondre littoralisation (les hommes et les activités se concentrent sur les côtes) et maritimisation (le rôle des mers dans l'économie mondiale augmente)."},
       {t:"ZEE / eaux territoriales", d:"Ne pas confondre la ZEE (200 milles marins, droits sur les ressources) avec les eaux territoriales (12 milles, pleine souveraineté de l'État)."}
     ],
-    dissert: "Mobiliser ce vocabulaire avec la fiche « Les espaces maritimes, une approche géostratégique » : un corridor ou un canal fait partie de ce qui rend un espace maritime stratégique, et la ZEE ou les nodules polymétalliques expliquent les rivalités pour l'appropriation des mers. Lexique ajouté par Adam le 21 septembre 2026 et vérifié ; à confronter aux définitions données en cours."
+    dissert: "Mobiliser ce vocabulaire avec la fiche « Les espaces maritimes, une approche géostratégique » : un corridor ou un canal fait partie de ce qui rend un espace maritime stratégique, et la ZEE ou les nodules polymétalliques expliquent les rivalités pour l'appropriation des mers. Lexique ajouté par Adam le 21 septembre 2026 et vérifié."
   },
 
   "hg-03": {
@@ -278,7 +276,7 @@ const FICHE_DATA = {
     ],
     auteurs: [
       {n:"Texte de lecture « From Liberation to Tradwife: Has the Debate Changed? »", d:"Donné par Mme Chamakhi pour le chapitre 1."},
-      {n:"Betty Friedan", dates:"The Feminine Mystique, 1963", d:"Repère complémentaire, hors texte : critique de l'idéal de la femme au foyer de banlieue, souvent citée comme point de départ de la deuxième vague du féminisme américain. À utiliser seulement si la professeure l'accepte comme référence."}
+      {n:"Betty Friedan", dates:"The Feminine Mystique, 1963", d:"Repère complémentaire, hors texte : critique de l'idéal de la femme au foyer de banlieue, souvent citée comme point de départ de la deuxième vague du féminisme américain."}
     ],
     dates: ["Années 1950 : idéal de la suburban housewife dans l'Amérique d'après-guerre.", "Années 1960 et 1970 : naissance puis apogée du Women's Liberation Movement.", "Aujourd'hui : phénomène tradwife sur les réseaux sociaux, avec des millions de vues."],
     pieges: [
@@ -296,7 +294,7 @@ const FICHE_DATA = {
     m: "es", n: "01",
     pieges: [
       {t:"C'est la variation du champ magnétique qui crée la tension, pas sa présence", d:"Un aimant immobile devant une bobine ne produit rien."},
-      {t:"Résistance « mécanique » ou « électrique » ?", d:"Les notes de cours parlent de « résistance mécanique du conducteur ». La perte en question est en général la résistance électrique du conducteur (effet Joule). Vérifie ta formulation avec ton professeur.", flag:true},
+      {t:"Résistance électrique, pas « mécanique »", d:"Les notes parlent de « résistance mécanique du conducteur » : il s'agit de la résistance électrique du conducteur, qui fait perdre de l'énergie sous forme de chaleur (effet Joule).", flag:true},
       {t:"Rotor / stator", d:"Ne pas confondre le rotor (mobile) et le stator (fixe) : l'aimant et les bobines peuvent être placés sur l'un ou l'autre selon les modèles, c'est leur mouvement relatif qui compte."}
     ],
     dissert: "Question type : « Expliquez comment un alternateur produit une tension électrique. » Plan court : 1. Les deux parties (rotor mobile, stator fixe). 2. L'aimant crée un champ, la bobine le reçoit. 3. Le mouvement fait varier le champ, ce qui fait apparaître une tension (induction). 4. Limite : une partie de l'énergie est perdue (frottements, effet Joule), d'où un rendement inférieur à 1."
@@ -312,7 +310,7 @@ const FICHE_DATA = {
     dates: ["530 et 533 : commande puis publication du Digeste.", "Loi des 16 et 24 août 1790 : séparation des fonctions judiciaires et administratives, à l'origine de la distinction entre droit privé et droit public.", "1905 : loi de séparation des Églises et de l'État.", "1990 : article de Vedel sur l'impossible définition du droit."],
     pieges: [
       {t:"Droit (objectif) et droits (subjectifs)", d:"Ne pas confondre l'ensemble des règles (le Droit, avec une majuscule) avec les prérogatives d'une personne. Une copie qui mélange les deux perd tout de suite en précision."},
-      {t:"La bonne foi n'est pas que morale", d:"La leçon range la bonne foi dans la morale, non sanctionnée. Pourtant, en droit des contrats, elle est une obligation juridique : l'article 1104 du Code civil impose de négocier, former et exécuter les contrats de bonne foi. Point à nuancer avec ton professeur.", flag:true},
+      {t:"La bonne foi n'est pas que morale", d:"La leçon range la bonne foi dans la morale, non sanctionnée. Pourtant, en droit des contrats, elle est une obligation juridique : l'article 1104 du Code civil impose de négocier, former et exécuter les contrats de bonne foi.", flag:true},
       {t:"Victime et procès pénal", d:"C'est bien le ministère public (le procureur) qui exerce l'action publique. La victime n'est pas absente pour autant : elle peut se constituer partie civile pour obtenir réparation."},
       {t:"Juges du fond et Cour de cassation", d:"Les juges de première instance et d'appel tranchent les faits et appliquent le droit ; la Cour de cassation ne juge que le droit, sans revenir sur les faits. Il ne faut pas dire que les juges du fond ne font « que » des faits."},
       {t:"Droit international privé", d:"Il concerne des particuliers, pas le commerce entre États. Le poly parle de « deux branches du commerce international » : il s'agit en fait des deux branches du droit international.", flag:true},
@@ -403,9 +401,9 @@ const FICHE_DATA = {
       {t:"Une société homogène, un Ouest vide ?", d:"Ne pas présenter la société américaine comme homogène, ni l'Ouest comme un espace vide : la wilderness et la Frontière effacent les peuples autochtones."},
       {t:"Retrait de Paris / retrait de la CCNUCC (2026)", d:"Deux démarches distinctes, aux calendriers juridiques différents."},
       {t:"Parc d'État / parc national", d:"Le premier relève d'un État fédéré (Dead Horse Point, Utah), le second de l'État fédéral."},
-      {t:"Achat de la Louisiane", d:"À vérifier avec le professeur : dans le cours, l'achat de la Louisiane est noté 1863, alors qu'il date de 1803 (le Padlet n'en parle pas et ne permet pas de trancher).", flag:true},
-      {t:"Yosemite : 1864 ou 1890 ?", d:"À vérifier avec le professeur : le document du Padlet sur John Muir dit que la vallée de Yosemite obtient « le statut de parc d'État » en 1890 ; en réalité, elle est confiée à la Californie dès 1864, et 1890 est la création du parc national de Yosemite.", flag:true},
-      {t:"Kyoto : un refus « à l'unanimité » ?", d:"À vérifier avec le professeur : le document du Padlet dit que le Sénat « refuse à l'unanimité de ratifier le protocole de Kyoto » ; le vote unanime de 1997 porte en fait sur la résolution Byrd-Hagel, et le protocole n'a jamais été soumis au vote.", flag:true}
+      {t:"Achat de la Louisiane : 1803", d:"Les États-Unis achètent la Louisiane à la France en 1803, sous Jefferson (la date 1863 notée en cours est une erreur de frappe).", flag:true},
+      {t:"Yosemite : 1864 et 1890", d:"La vallée de Yosemite est confiée à la Californie dès 1864 (loi signée par Lincoln) ; 1890 est la création du parc national de Yosemite. Le document du Padlet sur John Muir mélange les deux dates.", flag:true},
+      {t:"Kyoto : le vote unanime est celui de Byrd-Hagel", d:"Le vote unanime du Sénat (95 voix contre 0, 1997) porte sur la résolution Byrd-Hagel ; le protocole de Kyoto lui-même n'a jamais été soumis au vote du Sénat.", flag:true}
     ],
     dissert: "Comparer des cas de gestion différente (Californie et Caroline du Sud, cités en cours) pour montrer que la gestion de l'environnement dépend de choix politiques et sociaux, pas seulement de contraintes naturelles. Articuler les échelles : fédérale, États fédérés, locale, internationale ; les choix américains ont des conséquences planétaires. Pour une étude de document sur un parc (Yellowstone, Dead Horse Point) : distinguer objectifs annoncés par la loi, fréquentation mesurée et effets écologiques réellement démontrés ; repérer la mise en scène de la wilderness. Sujet type : Les États-Unis, entre protection et exploitation de leur environnement. Esquisse : 1) un territoire riche et contrasté, exploité dès le XIXe siècle ; 2) l'invention de la protection (parcs, Roosevelt, EPA) ; 3) une politique climatique discontinue (accords de Paris, retraits, retours). Dissertation rédigée du professeur : L'esprit pionnier et le rapport des États-Unis à leur environnement depuis le XIXe siècle. Problématique : dans quelle mesure l'héritage de l'esprit pionnier permet-il de comprendre les tensions entre exploitation et protection ? Plan : 1) la conquête de la nature, fondement de l'identité (Lewis et Clark, Destinée manifeste, Turner, Homestead Act) ; 2) une transformation des milieux au service de la puissance (chemin de fer, Drake, Hoover, Dust Bowl) ; 3) une protection précoce mais contradictoire (Yellowstone, Muir et Pinchot, Hetch Hetchy, EPA, AB 32). Accroche : 1862 Homestead Act, 1872 Yellowstone. Sujet possible (jalon 2) : Les États-Unis et l'environnement à l'échelle internationale. Plan : 1) une diplomatie changeante (Noordwijk, Kyoto, Paris, retraits) ; 2) des acteurs divisés (ONG, évangélistes, États et villes, entreprises) ; 3) un enjeu de puissance face à la Chine et à l'Europe (IRA, unilatéralisme)."
   },
@@ -417,8 +415,8 @@ const FICHE_DATA = {
       {n:"David Ricardo", dates:"1772–1823", d:"Économiste britannique, théorie de l'avantage comparatif (Des principes de l'économie politique et de l'impôt, 1817)."}
     ],
     pieges: [
-      {t:"Avantage comparatif / avantage absolu", d:"L'avantage comparatif se juge par le coût relatif entre deux productions, pas par la production la plus efficace en valeur absolue. Définition générale, à confronter au cours.", note:"Définition générale, à confronter au cours."},
-      {t:"Cours incomplet à vérifier", d:"La phrase du cours « se spécialiser dans laquelle il a un avantage comparatif » est incomplète (le mot production semble manquer), et le cours est numéroté « 2. L'avantage comparatif » sans partie 1 visible. À vérifier avec le professeur.", flag:true}
+      {t:"Avantage comparatif / avantage absolu", d:"L'avantage comparatif se juge par le coût relatif entre deux productions, pas par la production la plus efficace en valeur absolue."},
+      {t:"Bien formuler l'avantage comparatif", d:"Formulation complète : chaque pays a intérêt à se spécialiser dans la production pour laquelle il dispose d'un avantage comparatif."}
     ],
     dissert: "Sujet type : pourquoi les pays ont-ils intérêt à échanger ? Plan possible : 1) mesurer la situation commerciale d'un pays (exportations, importations, solde) ; 2) la spécialisation selon l'avantage comparatif (Ricardo, draps et vin). Chapitre à enrichir au fil des prochains cours."
   }

@@ -830,6 +830,40 @@ select:disabled{opacity:.55;cursor:not-allowed}
   .chap-idx::-webkit-scrollbar{display:none}
   .chap-chip{flex:0 0 min(74%,280px);scroll-snap-align:start;padding:11px 14px;gap:4px}
   .chap-chip .cc-t{font-size:15.5px}
+  /* Téléphone : sommaire de matière et page de chapitre */
+  .chap-seg{display:flex;margin:0 0 6px}.chap-seg button{flex:1;text-align:center}
+  .chap-quizd{margin:0 0 6px;border:1px solid var(--line)}
+  .chap-quizd > summary{cursor:pointer;padding:14px 16px;list-style:none;color:var(--ink)}
+  .chap-quizd > summary::-webkit-details-marker{display:none}
+  .chap-quizd > summary::after{content:"+";float:right}.chap-quizd[open] > summary::after{content:"\2212"}
+  .chap-quizd .chap-quiz{margin-top:0;border:0}
+  .resume{border:1px solid var(--ink);margin:0 0 22px;padding:16px 16px 0;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--ct,var(--c))}
+  .resume-a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-decoration:none;color:inherit}
+  .resume-a .k{grid-column:1}.resume-a .go{grid-row:1/3;grid-column:2;align-self:center}
+  .resume-t{font-family:var(--serif);font-size:19px;line-height:1.25}
+  .resume-ch{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 -16px;padding:13px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2);text-decoration:none;min-height:24px}
+  .resume-ch b{font-weight:600;color:var(--ink)}
+  .chl,.bd-l{list-style:none;margin:10px 0 0;padding:0}
+  .chl-g{margin:22px 0 2px}
+  .chl-a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+  .chl-n{color:var(--ct,var(--c));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chl-a.meth .chl-n{color:var(--ink-2)}
+  .chl-t{font-family:var(--serif);font-size:19px;line-height:1.25;grid-column:1}
+  .chl-m{grid-column:1;font-size:11px}
+  .chl-go{grid-column:2;grid-row:1/4;align-self:center;font-size:20px}
+  .bd-m{margin:22px 0 4px;list-style:none}
+  .bd-r{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+  .bd-r .d{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+  .bd-t{font-family:var(--serif);font-size:17px;line-height:1.3;display:flex;flex-direction:column;gap:4px}
+  .bd-c{font-size:10.5px;line-height:1.35}
+  .chv-bar{position:sticky;top:calc(var(--navh,56px) + env(safe-area-inset-top,0px));z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--gut);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .chv-back{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;margin-left:-12px;font-weight:600;text-decoration:none;color:var(--ink);min-height:28px}
+  .chv-where{color:var(--ct,var(--c))}
+  .chv{padding-top:8px}
+  .chv-d > summary{cursor:default}.chv-d > summary .chap-i{display:none}
+  .chv-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:40px}
+  .chv-nav a{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);text-decoration:none;color:inherit}
+  .chv-nav a.nx{text-align:right}.chv-nt{font-family:var(--serif);font-size:16px}
   .fiche-d > summary{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;padding:14px 0}
   .fiche-d > summary .t{font-size:17px}
   .dtext{gap:12px}
@@ -1163,7 +1197,7 @@ html.standalone .tabbar,html.standalone .nav,html.standalone .btn,html.standalon
 <div class="offline-banner" id="offline-banner" role="status" aria-live="polite">Hors connexion · le site marche, mais les liens vers le Drive ont besoin du réseau</div>
 <main id="view" tabindex="-1"></main>
 <footer class="colophon g max">
-  <p><b style="color:var(--ink);font-weight:500">Terminale D</b>, le magazine de révision de la classe. Cours tapés en classe, relus deux fois, fiches vérifiées ; en cas de doute, la parole du professeur prime.</p>
+  <p><b style="color:var(--ink);font-weight:500">Terminale D</b>, le magazine de révision de la classe. Cours tapés en classe, relus deux fois, fiches vérifiées.</p>
   <nav aria-label="Liens utiles">
     <a class="k muted" href="https://docs.google.com/document/d/1-01XoXc3TBBmgmZkVjlQqwadu1qUHWpLWduGNw02vU0/edit" target="_blank" rel="noopener">Emploi du temps ↗</a>
     <a class="k muted" href="https://drive.google.com/drive/folders/1BfgnH2luYOf4F3WkCsYZWQNARDiwrsi8" target="_blank" rel="noopener">Le Drive ↗</a>
@@ -1214,7 +1248,7 @@ const VOLUMES = [
   {m:"ses", code:"SES", n:"05", t:"Les fondements du commerce international", ch:"ses3", id:"12ayT7RaRbkvODLpXfbTkpU7_G4ENODZgXGWJhJsuALA", w:50, h:240, q:"ses5"},
   {m:"ses", code:"SES", n:"06", t:"L'engagement politique dans les sociétés démocratiques", ch:"ses4", id:"11bmCexhEaZjqZ90K0SPpZ1HD5472CHKpg46RIiIvOp8", w:54, h:244},
   {m:"hggsp", code:"HGGSP", n:"01", t:"Environnement, entre exploitation et protection", ch:"hggsp5", id:"1pQu0DYhwBwF27OJNLD8gnEqw-c2dsZ-I4gY8Kbkd1hE", p:"intro", w:84, h:270, q:"hggsp1"},
-  {m:"hggsp", code:"HGGSP", n:"04", t:"Faire la guerre, faire la paix : formes de conflits et modes de résolution", ch:"hggspT2", id:"1FSoRZoFGAfcBVupR-yLsxPhJu1ysPMPiqP-iT14Ygkg", w:60, h:252},
+  {m:"hggsp", code:"HGGSP", n:"04", t:"Faire la guerre, faire la paix : formes de conflits et modes de résolution", ch:"hggspT2", id:"1jKJPOjC30d6DfterewggFaV8p4cM14QYFO2ehVCR8U4", w:60, h:252},
   {m:"hggsp", code:"HGGSP", n:"M", t:"Méthodologie du bac", ch:"hggspM", id:"17y4Sf192M_g_H34-NaoX4DzNySR0dOh8GkDV60YVVEQ", w:52, h:228},
   {m:"hggsp", code:"HGGSP", n:"P", t:"Programme de l'année", ch:"hggspM", id:"1dviXGbJuJtNbArI_yOa1s4zggFRiITI4HhdS7b2bED8", w:38, h:214},
   {m:"hg", code:"HG", n:"01", t:"Les espaces maritimes, une approche géostratégique", ch:"hgG1", id:"1YgKTKee96cDN6otOcB5dAcaOCzGaBSn0alpW7k7Fgiw", p:"p1", w:62, h:256, q:"hg1"},
@@ -1236,6 +1270,7 @@ const VOLUMES = [
   {m:"droit", code:"DROIT", n:"M", t:"Méthodologie et conseils", ch:"droitM", id:"1RoChNgaiBkfmTQ8CrTC5WByPe8Myo5IY670SqVPCpAE", w:52, h:228},
   {m:"hg", code:"HG", n:"04", t:"La crise de 1929 et ses conséquences", ch:"hgH1", id:"1zA9JvvDHrCAfA11i03WXAU8LHRSSjpeQ2VeSDZV_KFw", w:56, h:250},
   {m:"hg", code:"HG", n:"05", t:"Les régimes totalitaires", ch:"hgH2", id:"11rI8O2RhgHr5dJLQqTW9BX_MRLWq7ukpooyjkPZvMJg", w:50, h:244},
+  {m:"hg", code:"HG", n:"06", t:"La Seconde Guerre mondiale", ch:"hgH3", id:"1WUGAULibUtTonLJlfgljqzSwfQr-Y_2Gn8TLeQY4nko", w:46, h:240},
   {m:"es", code:"SCI", n:"02", t:"Le cycle du carbone", ch:"es1a", id:"1UItXtdxy-vaXxc5Ttbgt-13-yKvLhPNXcxonX4QARfo", w:50, h:244},
   {m:"philo", code:"PHILO", n:"01", t:"La dissertation et le langage", ch:"philoLois", id:"1GUcKafqLdyoQ7z0S9IcvAHRg99tDtk7CDTc4_pYTnjM", w:56, h:250},
   {m:"philo", code:"PHILO", n:"M", t:"Méthodologie et conseils pour le bac", ch:"philoM", id:"1Ar1UaJeqTH_anTrsJKM63d9JvgBPReIwfmBOnPk4bD4", w:62, h:236},
@@ -1243,6 +1278,8 @@ const VOLUMES = [
 ];
 
 const COURS = [
+  ["2026-12-02","hggsp","Conflictualité, guerre et paix : les types de guerre","1kNmbsUvu1DuUmCaJIpTKLlJOlFsShKVYYF1VR6UPj1k","hggspT2"],
+  ["2026-12-02","hg","La Seconde Guerre mondiale : le temps et l'espace du conflit","1E5ZeZ0RfFJ9WtaGcvUTItq_0Ior6UuLgVjYLs13u6d0","hgH3"],
   ["2026-11-26","ang","AI in education : la classe sans professeur","1oNRuVocfkxbovl_TuOWtNznI3KU8VECRqkvkA0ihFxI","ang2"],
   ["2026-11-26","philo","Chantre et étiquettes","1hxI96jVvKBpQOCP82bYe0aasmk93Fvp_c10MZCpiyTg","philoLois"],
   ["2026-11-26","ses","Les variables sociodémographiques de l'engagement politique","15Havq0qDNJsJKcx-tJRvG-HVaT6ftApiULIoLfubJ8Y","ses4"],
@@ -1304,6 +1341,7 @@ const COURS = [
 /* Nouveautés du site : une entrée par mise à jour poussée en ligne, la plus récente en premier.
    Enrichi à chaque push (demande d'Adam du 29/09/2026). */
 const NOUVEAUTES = [
+  {d:"2026-12-02", t:"Sur téléphone, chaque chapitre a sa page", body:"Sur téléphone, la page d'une matière commence par ton dernier cours, puis la liste des chapitres : un chapitre s'ouvre sur sa propre page, avec un bouton retour vers la matière et des liens vers le chapitre précédent et suivant. Tu peux aussi trier les cours par date et chercher un cours ou une fiche. Les fiches ont été relues : les dates douteuses sont corrigées (FFN, Louisiane, Yosemite…). Nouveau aussi : le chapitre 3 d'histoire (la Seconde Guerre mondiale) et le cours d'HGGSP du 2 décembre sur les types de guerre, avec la fiche du Thème 2 enrichie."},
   {d:"2026-11-26", t:"Deux nouveaux chapitres et dix nouveaux cours", body:"Le chapitre 4 de SES (l'engagement politique) et le Thème 2 d'HGGSP (faire la guerre, faire la paix) font leur apparition, chacun avec sa fiche et ses premiers cours. S'ajoutent aussi les cours de philo du 19 et du 26 novembre, ceux d'anglais sur l'intelligence artificielle (19 et 26 novembre) et le travail d'histoire du 20 novembre sur le pogrom de novembre 1938. La fiche d'anglais du chapitre 2 est mise à jour."},
   {d:"2026-11-18", t:"Nouveaux cours et fiches mises à jour", body:"Cinq cours s'ajoutent : deux de philosophie (la synthèse en dissertation, puis le langage et ses limites), deux de SES (le sujet de dissertation sur le commerce international et les inégalités, puis le plan du chapitre 3) et un d'histoire sur Hitler et Mussolini. Les fiches du chapitre 3 de SES et des régimes totalitaires sont remplacées par des versions plus complètes, et une première fiche de philosophie (la dissertation et le langage) apparaît."},
   {d:"2026-11-12", t:"Cours rangés par partie, histoire séparée de la géo", body:"Dans les gros chapitres (HGGSP, SES chapitre 1, géographie), chaque partie est un bloc replié avec sa fiche en tête, puis ses cours dans l'ordre ; seule la partie en cours est ouverte. Les séances « suite » sont marquées. Histoire-Géo se divise en Géographie et Histoire (crise de 1929, régimes totalitaires). La philo est un seul fil de cours au lieu d'un dossier « à classer ». Les cours du 4 au 10 novembre sont en ligne."},
@@ -1355,9 +1393,10 @@ const CHAPITRES = {
     {k:"hgG1", grp:"Géographie", dir:"1vFGJgo_GiN9voUqgrPJtPad5zC9y4UTn", n:"Géographie · Thème 1", t:"Mers et océans : au cœur de la mondialisation", parts:[["p1", "1 · Les espaces maritimes, une approche géostratégique"], ["p2", "2 · Des réserves de ressources qui polarisent des flux"]]},
     {k:"hgH1", grp:"Histoire", dir:"19ajyamsC6Twhp7boZgk2vJy-2mlcqIPp", n:"Histoire · Chapitre 1", t:"La crise de 1929 et ses conséquences"},
     {k:"hgH2", grp:"Histoire", dir:"117ZrO4KPZHxb-R8conwRUvOYFYhV4-A_", n:"Histoire · Chapitre 2", t:"Les régimes totalitaires"},
+    {k:"hgH3", grp:"Histoire", dir:"17drwor7kz-Br0C23IzSDWRUxhuS-Mijk", n:"Histoire · Chapitre 3", t:"La Seconde Guerre mondiale"},
     {k:"hgM", grp:"Pour les deux", dir:"1rB2-yXJ5i1pQVbvFALswuJBAr1izl49e", n:"Méthode", t:"Méthode et conseils"}],
   philo:[
-    {k:"philoLois", dir:"1rYOOnrhIzkuJxSsTiL2pztY6jqPZUCeK", n:"Fil 1 · notion à confirmer", t:"Autour du sujet « Les lois sont-elles nécessaires pour être libre ? »", thread:true},
+    {k:"philoLois", dir:"1rYOOnrhIzkuJxSsTiL2pztY6jqPZUCeK", n:"Fil 1", t:"Autour du sujet « Les lois sont-elles nécessaires pour être libre ? »", thread:true},
     {k:"philoM", dir:"1NkYeO5kuoOYVOAgM39F5zYFnfG3-sPkm", n:"Méthode", t:"Méthode du bac"}],
   ang:[
     {k:"ang1", dir:"1Q9MsHbQ7ZYHJ27KcXvrjUoX8eHR-CqCx", n:"Chapter 1", t:"Tradwives in the USA and the Women's Liberation Movement"},
@@ -2834,7 +2873,8 @@ function renderChapters(k){
     if (quizHost) mountQuiz(quizHost, c.qvols);
     // Retourner un conteneur avec le details ET le quizHost en dehors
     const grpHead = c.grp && (i === 0 || chs[i - 1].grp !== c.grp) ? el("h3", {class:"chap-grp k"}, c.grp) : null;
-    return el("div", {class:"chap-wrap"}, grpHead, det, quizHost);
+    const quizOut = quizHost && MOB.matches ? el("details", {class:"chap-quizd"}, el("summary", {class:"k"}, "QCM du chapitre · " + nq + " questions"), quizHost) : quizHost;
+    return el("div", {class:"chap-wrap"}, grpHead, det, quizOut);
   });
   const wrap = el("div", {class:"chaps"}, items);
   if (chs.length < 2) return wrap;
@@ -2877,9 +2917,8 @@ function renderChapters(k){
   };
   input.addEventListener("input", run);
   /* Patch 2.0 : plus de « Tout ouvrir / Tout fermer » (tout ouvrir redonnait une page de vingt écrans) */
-  return el("div", {class:"chap-wrap"},
-    el("div", {class:"chap-tools"}, input, count),
-    idx, empty, wrap);
+  const main = [el("div", {class:"chap-tools"}, input, count), idx, empty, wrap];
+  return el("div", {class:"chap-wrap"}, main);
 }
 
 /* La trace écrite "Les détroits et canaux" : des conseils de révision et des moyens
@@ -2901,7 +2940,78 @@ function hgMemo(){
       item("Un verrou qui dort encore", "Le détroit de Béring est cité comme un passage aujourd'hui marginal, mais « en attente » d'un possible réveil : à retenir comme l'exemple d'un détroit qui pourrait devenir stratégique demain, pas comme un cas déjà classé.")));
 }
 
+/* ---------- Téléphone : la page d'une matière devient un sommaire simple (dernier cours, chapitres, recherche),
+   et chaque chapitre a sa propre page (#matière/chapitre) avec un bouton retour. Fini les accordéons imbriqués. */
+const fmtD = dt => { const [, mo, d] = dt.split("-"); return +d + " " + MOIS[+mo - 1]; };
+function chapMeta(c){
+  const nq = c.qvols.reduce((a, v) => a + QCM[v.q].length, 0), nc = c.cours.length + c.texts.length;
+  return [c.vols.length ? c.vols.length + (c.vols.length > 1 ? " fiches" : " fiche") : null, nc ? nc + " cours" : null, nq ? nq + " questions" : null].filter(Boolean).join(" · ");
+}
+function renderChapIndex(k){
+  const chs = chaptersOf(k), href = c => "#" + k + "/" + encodeURIComponent(c.k), keep = () => { SCR[k] = window.scrollY; };
+  const all = chs.flatMap(c => c.cours.map(x => ({x, c}))).sort((p, q) => p.x[0] < q.x[0] ? 1 : p.x[0] > q.x[0] ? -1 : 0);
+  const coursRow = ({x, c}) => el("li", {}, el("a", {class:"bd-r", href:DOC(x[3]), target:"_blank", rel:"noopener"},
+    el("span", {class:"d"}, fmtD(x[0])), el("span", {class:"bd-t"}, x[2], el("span", {class:"k muted bd-c"}, c.n + (c.sub ? " · " + c.sub : ""))), el("span", {class:"go"}, arrow())));
+  const last = all[0];
+  const resume = last ? el("div", {class:"resume"},
+    el("span", {class:"k"}, "Dernier cours"),
+    el("a", {class:"resume-a", href:DOC(last.x[3]), target:"_blank", rel:"noopener"}, el("span", {class:"k muted"}, fmtD(last.x[0])), el("span", {class:"resume-t"}, last.x[2]), el("span", {class:"go"}, arrow())),
+    el("a", {class:"resume-ch", href:href(last.c), onclick:keep}, el("span", {}, "Tout le chapitre : ", el("b", {}, last.c.n), " · " + last.c.t), el("span", {"aria-hidden":"true"}, "→"))) : null;
+  const list = el("ol", {class:"chl"}, chs.flatMap((c, i) => [
+    c.grp && (i === 0 || chs[i - 1].grp !== c.grp) ? el("li", {class:"chl-g k muted"}, c.grp) : null,
+    el("li", {}, el("a", {class:"chl-a" + (c.meth ? " meth" : ""), href:href(c), onclick:keep},
+      el("span", {class:"k chl-n"}, c.n + (c.sub ? " · " + c.sub : ""), c.cur ? el("span", {class:"chap-cur"}, "En cours") : null),
+      el("span", {class:"chl-t"}, c.t),
+      el("span", {class:"k muted chl-m"}, chapMeta(c)),
+      el("span", {class:"chl-go", "aria-hidden":"true"}, "→")))]));
+  let curM = "";
+  const bydate = el("ol", {class:"bd-l", hidden:true}, all.flatMap(r => { const [y, mo] = r.x[0].split("-"), lab = MOIS[+mo - 1] + " " + y;
+    const h = lab !== curM ? (curM = lab, el("li", {class:"k muted bd-m"}, lab)) : null; return [h, coursRow(r)]; }));
+  /* Recherche : une liste à plat de tout ce qui correspond (cours, fiches, textes), chacun avec son chapitre */
+  const pool = [...chs].reverse().flatMap(c => [
+    ...[...c.cours].reverse().map(x => ({kw:norm(x[2] + " " + fmtD(x[0]) + " " + c.n + " " + c.t), row:() => coursRow({x, c})})),
+    ...[...c.vols, ...c.texts].map(v => ({kw:norm(v.t + " " + c.n + " " + c.t), row:() => el("li", {}, el("a", {class:"bd-r", href:href(c), onclick:keep},
+      el("span", {class:"d"}, v.n === "T" ? "Texte" : "Fiche"), el("span", {class:"bd-t"}, v.t, el("span", {class:"k muted bd-c"}, c.n + (c.sub ? " · " + c.sub : ""))), el("span", {class:"go", "aria-hidden":"true"}, "→")))}))]);
+  const res = el("ol", {class:"bd-l", hidden:true}), empty = el("p", {class:"chap-empty muted", hidden:true}, "Aucun cours ni aucune fiche ne correspond à cette recherche.");
+  const input = el("input", {type:"search", class:"chap-q", placeholder:"Chercher un cours, une fiche…", "aria-label":"Chercher dans les cours et les fiches de la matière", autocomplete:"off"});
+  let mode = "c";
+  const btns = [["c", "Par chapitre"], ["d", "Par date"]].map(([v, l]) => el("button", {type:"button", "aria-pressed":String(v === mode), onclick:() => { mode = v; input.value = ""; show(); }}, l));
+  const seg = el("div", {class:"seg chap-seg", role:"group", "aria-label":"Trier les cours"}, btns);
+  const show = () => {
+    const q = norm(input.value.trim());
+    btns.forEach((b, i) => b.setAttribute("aria-pressed", String(["c", "d"][i] === mode)));
+    if (q) { const hits = pool.filter(p => p.kw.includes(q)); res.replaceChildren(...hits.slice(0, 60).map(p => p.row())); res.hidden = !hits.length; empty.hidden = !!hits.length; list.hidden = bydate.hidden = true; seg.hidden = true; if (resume) resume.hidden = true; return; }
+    res.hidden = empty.hidden = true; seg.hidden = false; if (resume) resume.hidden = false;
+    list.hidden = mode !== "c"; bydate.hidden = mode !== "d";
+  };
+  input.addEventListener("input", show);
+  return el("div", {class:"chap-wrap m-idx"}, resume, el("div", {class:"chap-tools"}, input), seg, list, bydate, res, empty);
+}
+function viewChapter(root, k, chk){
+  const S = SUBJ[k], chs = chaptersOf(k), i = chs.findIndex(c => c.k === chk), c = chs[i];
+  root.style.setProperty("--c", `var(--${k})`);
+  root.style.setProperty("--ct", k === "philo" ? "var(--philo-t)" : `var(--${k})`);
+  if (!c) { root.append(el("section", {class:"g max chv"}, el("p", {}, "Ce chapitre n'a encore aucun document."), el("a", {class:"btn", href:"#" + k}, "Retour à " + S.short))); return () => {}; }
+  const full = renderChapters(k), det = $("#ch-" + CSS.escape(chk), full), item = det.closest(".chap-wrap");
+  $(".chap-grp", item)?.remove();
+  det.open = true; det.classList.add("chv-d");
+  $("summary", det).addEventListener("click", e => e.preventDefault());
+  $$(".part-d", det).forEach(p => p.open = true);
+  const nav = $(".nav"); root.style.setProperty("--navh", (nav ? nav.offsetHeight : 56) + "px");
+  const href = x => "#" + k + "/" + encodeURIComponent(x.k), prev = chs[i - 1], next = chs[i + 1];
+  root.append(
+    el("div", {class:"chv-bar"}, el("a", {class:"chv-back", href:"#" + k}, el("span", {"aria-hidden":"true"}, "←"), " " + S.short), el("span", {class:"k muted chv-where"}, c.n)),
+    el("section", {class:"g max chv"}, item),
+    el("nav", {class:"g max chv-nav", "aria-label":"Chapitres voisins"},
+      prev ? el("a", {href:href(prev)}, el("span", {class:"k muted"}, "← Précédent"), el("span", {class:"chv-nt"}, prev.n)) : el("span"),
+      next ? el("a", {href:href(next), class:"nx"}, el("span", {class:"k muted"}, "Suivant →"), el("span", {class:"chv-nt"}, next.n)) : el("span")));
+  document.title = c.n + " · " + S.short + " · Terminale D";
+  markFiches();
+  return () => {};
+}
+
 function viewSubject(root, k){
+  if (MOB.matches && routeCh()) return viewChapter(root, k, routeCh());
   const S = SUBJ[k], m = MAT[k];
   const vols = VOLUMES.filter(v => v.m === k && v.n !== "T"), cours = [...COURS.filter(c => c[1] === k), ...VOLUMES.filter(v => v.m === k && v.n === "T")], qvols = vols.filter(v => v.q);
   root.style.setProperty("--c", `var(--${k})`);
@@ -2936,9 +3046,11 @@ function viewSubject(root, k){
           MOB.matches ? null : el("a", {class:"btn ghost", href:"#h-ch", onclick:e => { e.preventDefault(); $("#h-ch", root)?.scrollIntoView({behavior:MOTION ? "smooth" : "auto"}); }}, "Voir les chapitres", el("span", {"aria-hidden":"true"}, "↓")))));
       plateState = canvasLoop(cv, PLATES[S.plate]);
     }
+    const dosSec = root.lastElementChild && root.lastElementChild.classList.contains("dossier") ? root.lastElementChild : null;
     root.append(el("section", {class:"bychap g max", "aria-labelledby":"h-ch"},
-      el("div", {class:"bychap-h"}, el("h2", {class:"serif-t", id:"h-ch", html:"Par <em>chapitre</em>"})),
-      renderChapters(k)));
+      el("div", {class:"bychap-h"}, el("h2", {class:"serif-t", id:"h-ch", html:MOB.matches ? "Les <em>cours</em>" : "Par <em>chapitre</em>"})),
+      MOB.matches ? renderChapIndex(k) : renderChapters(k)));
+    if (MOB.matches && dosSec) root.insertBefore(root.lastElementChild, dosSec);
     markFiches();
   }
   const nk = ORDER[(ORDER.indexOf(k) + 1) % ORDER.length];
@@ -3390,7 +3502,6 @@ function viewNotes(root){
 }
 
 /* ---------- Lexique : notions reprises des fiches (rien d'ajouté) ---------- */
-const GEN = "Définition générale de géographie, à confronter au cours.";
 const LEX = [
   /* SES */
   {t:"Structure sociale", m:"ses", s:["01"], d:"Répartition hiérarchisée des individus au sein d'un espace social propre à chaque société."},
@@ -3430,28 +3541,28 @@ const LEX = [
   {t:"Hydrosphère", m:"hggsp", s:["01"], d:"Ensemble des eaux de la planète."},
   {t:"Atmosphère", m:"hggsp", s:["01"], d:"Enveloppe gazeuse de la Terre."},
   {t:"Lithosphère", m:"hggsp", s:["01"], d:"Couche rocheuse superficielle de la Terre."},
-  {t:"Anthropocène", m:"hggsp", s:["01"], d:"« Époque de l'homme » : période où les activités humaines deviennent le principal moteur des changements sur Terre, surpassant les forces géophysiques (lexique du professeur) ; exemples du cours : artificialisation des sols, exploitation des terres rares. Le terme fait débat (indicateurs, date de début).", note:"Terme proposé au début des années 2000 ; en mars 2024, l'instance internationale de stratigraphie a voté contre sa reconnaissance comme époque géologique officielle. À vérifier avec le professeur : le lexique du Padlet parle de « période géologique actuelle »."},
+  {t:"Anthropocène", m:"hggsp", s:["01"], d:"« Époque de l'homme » : période où les activités humaines deviennent le principal moteur des changements sur Terre, surpassant les forces géophysiques (lexique du professeur) ; exemples du cours : artificialisation des sols, exploitation des terres rares. Le terme fait débat (indicateurs, date de début).", note:"Terme proposé au début des années 2000 ; en mars 2024, l'instance internationale de stratigraphie a voté contre sa reconnaissance comme époque géologique officielle."},
   {t:"Débuts possibles de l'Anthropocène", m:"hggsp", s:["01"], d:"Le Néolithique et la ou les révolutions industrielles, deux grandes ruptures de l'anthropisation ; autres hypothèses : la maîtrise du feu (vers -450 000 ans) ou l'accélération d'après 1945 (« Trente Glorieuses »), marquée par l'intensité, la visibilité et l'irréversibilité des changements."},
   {t:"Anthropisation", m:"hggsp", s:["01"], d:"Transformation des milieux naturels par l'action humaine."},
   {t:"Révolution néolithique", m:"hggsp", s:["01"], d:"Sédentarisation, agriculture et domestication (sélection, irrigation) ; population multipliée par 10 en 9 000 ans, premières cités-États. Impacts : recul des forêts primaires et de la faune sauvage, essor des zoonoses (rougeole, variole...) ; l'homme se pense supérieur, d'où l'opposition entre nature et culture."},
   {t:"Révolution(s) industrielle(s)", m:"hggsp", s:["01"], d:"XVIIIe-XXe siècle : énergies fossiles, mécanisation, taylorisme, révolution des transports, urbanisation et exode rural. Impacts : pression sur les ressources, hausse des gaz à effet de serre, pollutions, chute de la biodiversité ; un coût assumé dès le XIXe siècle comme prix du développement, critiqué depuis une cinquantaine d'années (écologie politique)."},
   {t:"Grande accélération", m:"hggsp", s:["01"], d:"Hausse brutale et simultanée, depuis le milieu du vingtième siècle, de nombreux indicateurs de l'activité humaine et de ses impacts (population, PIB, énergie, CO2)."},
-  {t:"Écologie", m:"hggsp", s:["01"], d:"Terme forgé en 1866 pour désigner la science des relations des êtres vivants avec leur environnement (lexique du professeur) ; l'écologie politique regroupe les mouvements et partis visant la protection de la nature. Noté en cours : science développée à partir des années 1930, fondée sur la notion d'écosystème.", note:"À vérifier avec le professeur : 1866 (lexique du Padlet) ou années 1930 (notes de cours)."},
+  {t:"Écologie", m:"hggsp", s:["01"], d:"Mot forgé en 1866 (Haeckel) pour désigner la science des relations des êtres vivants avec leur environnement (lexique du professeur) ; elle se structure comme science dans les années 1930, autour de la notion d'écosystème. L'écologie politique regroupe les mouvements et partis visant la protection de la nature."},
   {t:"Développement durable", m:"hggsp", s:["01"], d:"Mode de développement qui répond aux besoins des générations présentes sans compromettre la capacité des générations futures de répondre aux leurs (lexique du professeur, rapport Brundtland). Associé en cours à l'équité générationnelle et à l'égalité entre hommes et femmes."},
   {t:"Transition écologique", m:"hggsp", s:["01"], d:"Passage vers des modes de production et de consommation plus respectueux de l'environnement."},
   {t:"Problème environnemental", m:"hggsp", s:["01"], d:"Une construction sociale : le fait matériel existe indépendamment (par exemple des sacs plastiques dans l'océan), mais il ne devient un problème que lorsque des acteurs le jugent inacceptable."},
   {t:"Problème public", m:"hggsp", s:["01"], d:"Situation banale du quotidien qui devient un sujet de débat exigeant une réaction collective."},
   {t:"Naming, blaming, claiming", m:"hggsp", s:["01"], d:"Trois étapes de la construction d'un problème public : nommer (rendre visible), accuser (désigner des responsables), revendiquer (réclamer des solutions)."},
-  {t:"Expertise, construction médiatique", m:"hggsp", s:["01"], d:"L'expertise scientifique ou technique légitime la reconnaissance d'un problème ; la construction médiatique désigne le rôle des médias (angles, mots, images) dans la perception d'un problème.", note:"Concepts standards, à confronter au cours."},
+  {t:"Expertise, construction médiatique", m:"hggsp", s:["01"], d:"L'expertise scientifique ou technique légitime la reconnaissance d'un problème ; la construction médiatique désigne le rôle des médias (angles, mots, images) dans la perception d'un problème."},
   {t:"Exploiter, conserver, préserver", m:"hggsp", s:["01"], d:"Trois logiques face à l'environnement. Exploiter, c'est prélever une ressource pour produire des richesses (risque de surexploitation). Conserver, c'est protéger en continuant d'utiliser, par une gestion raisonnée (exemple : l'agriculture biologique). Préserver, c'est protéger la nature pour elle-même (sanctuarisation)."},
-  {t:"Conflit d'usage", m:"hggsp", s:["01","03"], d:"Désaccord entre acteurs sur l'utilisation concurrente d'un espace ou d'une ressource (exemple : une ressource en eau disputée entre agriculture, tourisme, industrie et habitants en période de sécheresse).", note:GEN},
-  {t:"Pensée déterministe", m:"hggsp", s:["01"], d:"L'inégalité des ressources en fonction de l'endroit sur Terre.", note:"Formulation du cours ; le lien avec le déterminisme environnemental reste à confirmer avec le professeur."},
+  {t:"Conflit d'usage", m:"hggsp", s:["01","03"], d:"Désaccord entre acteurs sur l'utilisation concurrente d'un espace ou d'une ressource (exemple : une ressource en eau disputée entre agriculture, tourisme, industrie et habitants en période de sécheresse)."},
+  {t:"Pensée déterministe", m:"hggsp", s:["01"], d:"L'inégalité des ressources en fonction de l'endroit sur Terre.", note:"Formulation du cours."},
   {t:"Déterminisme géographique (Ratzel)", m:"hggsp", s:["01"], d:"Le milieu déterminerait les sociétés. Aujourd'hui critiqué par la géographie contemporaine."},
   {t:"Possibilisme (Vidal de la Blache)", m:"hggsp", s:["01"], d:"Les sociétés choisissent parmi les possibilités offertes par leur milieu."},
   {t:"Empreinte écologique", m:"hggsp", s:["01"], d:"Consommation humaine des ressources naturelles renouvelables, mesurée en hectares globaux."},
   {t:"Jour du dépassement", m:"hggsp", s:["01"], d:"Date de l'année, calculée par Global Footprint Network, à partir de laquelle l'humanité a consommé les ressources renouvelables produites en un an."},
   {t:"Limites planétaires", m:"hggsp", s:["01"], d:"Seuils, à partir des années 1970, que les activités humaines ne devraient pas dépasser à l'échelle de la planète ; prise de conscience popularisée par le rapport du Club de Rome puis les sommets internationaux (Stockholm, Rio)."},
-  {t:"Pastoralisme", m:"hggsp", s:["01"], d:"Élevage nomade ou itinérant adapté aux espaces contraignants. Estive ou remue : mobilité verticale en montagne. Transhumance : mobilité horizontale longue distance. Agropastoralisme : associé à l'agriculture.", note:GEN},
+  {t:"Pastoralisme", m:"hggsp", s:["01"], d:"Élevage nomade ou itinérant adapté aux espaces contraignants. Estive ou remue : mobilité verticale en montagne. Transhumance : mobilité horizontale longue distance. Agropastoralisme : associé à l'agriculture."},
   {t:"Forêt domaniale, forêt privée", m:"hggsp", s:["01"], d:"La forêt domaniale appartient à l'État et est gérée par l'Office national des forêts (ONF) ; la forêt privée appartient à des particuliers."},
   {t:"Sylviculture", m:"hggsp", s:["01"], d:"Culture et exploitation raisonnée de la forêt en vue de la production de bois."},
   {t:"Bois d'œuvre", m:"hggsp", s:["01"], d:"Bois destiné à la construction ou à la fabrication d'objets, par opposition au bois de chauffage."},
@@ -3462,7 +3573,7 @@ const LEX = [
   {t:"Censier", m:"hggsp", s:["01"], d:"Registre administratif médiéval consignant ce qui se passe dans la forêt (droits d'usage, redevances). Montre, dès le Moyen Âge, le lien entre gestion de la forêt et pouvoir administratif, avant même Colbert."},
   {t:"Ordonnance des eaux et forêts (1669)", m:"hggsp", s:["01"], d:"Rassemble les ordonnances anciennes en « un corps de lois claires, précises et certaines ». Elle encadre les droits d'usage (pâturage et panage autorisés, mais bétail déclaré et inscrit sur un registre de la Maîtrise) et réserve le bois des forêts royales aux maisons royales et aux bâtiments de mer."},
   {t:"Code forestier de 1827", m:"hggsp", s:["01"], d:"Consolide au dix-neuvième siècle une conception de protection de la forêt et renforce son administration ; la gestion de la forêt y devient technique, et non plus seulement administrative."},
-  {t:"Fonds forestier national (FFN)", m:"hggsp", s:["01"], d:"Organisme créé pour soutenir massivement le reboisement en France, notamment après de grands épisodes d'incendie dans les Landes.", note:"Le cours date sa création de 1949 ; les sources historiques usuelles retiennent 1946 : écart à vérifier avec le professeur."},
+  {t:"Fonds forestier national (FFN)", m:"hggsp", s:["01"], d:"Organisme créé en 1946 pour soutenir massivement le reboisement en France ; son action s'intensifie après le grand incendie des Landes de 1949."},
   {t:"Climat (définition de l'OMM)", m:"hggsp", s:["02"], d:"Conditions météorologiques moyennes (températures, ensoleillement...) observées sur une longue durée, environ trente ans."},
   {t:"Axe 2 (Thème 5), la maîtrise du changement climatique", m:"hggsp", s:["02"], d:"Un enjeu de coopération internationale. Problématique : le réchauffement, accéléré par l'activité humaine, provoque des inégalités entre les sociétés, ce qui exige une coopération internationale pour le maîtriser. Contexte à rappeler : mondialisation, fortes inégalités, monde multipolaire. Jalon 1 : l'évolution du climat en Europe du Moyen Âge au XIXe siècle."},
   {t:"Jalon 2 (Thème 5), le climat, enjeu des relations internationales", m:"hggsp", s:["02"], d:"Comment le changement climatique recompose-t-il les relations internationales, entre coopération multilatérale, rivalités de puissance et justice climatique ?"},
@@ -3512,7 +3623,7 @@ const LEX = [
   {t:"Armateur", m:"hg", s:["01"], d:"Personne ou entreprise qui possède, arme et exploite commercialement des navires marchands."},
   {t:"Maritimisation", m:"hg", s:["01"], d:"Hausse du rôle des mers et océans dans l'économie mondiale (flux maritimes, exploitation des ressources marines). C'est un processus, à ne pas confondre avec l'espace maritime, qui est un lieu."},
   {t:"Espace maritime", m:"hg", s:["01"], d:"Étendue marine (mer, océan, façade, zone économique exclusive) considérée sous l'angle de ses usages économiques, stratégiques ou politiques."},
-  {t:"Estuaire", m:"hg", s:["01"], d:"Embouchure fluviale ennoyée, stade intermédiaire entre ria et delta. Interface environnementale, d'échange et productive, créant des tensions (les installations portuaires migrent vers l'aval, ce qui accroît la pression sur les zones humides).", note:GEN},
+  {t:"Estuaire", m:"hg", s:["01"], d:"Embouchure fluviale ennoyée, stade intermédiaire entre ria et delta. Interface environnementale, d'échange et productive, créant des tensions (les installations portuaires migrent vers l'aval, ce qui accroît la pression sur les zones humides)."},
   {t:"Rangée portuaire", m:"hg", s:["01"], d:"Ensemble hiérarchisé de ports se répartissant le trafic d'une façade maritime. Exemple chinois : cinq ensembles (golfe de Bohai, delta du Yangzi, littoral du Sud-Est, rivière des Perles, littoral du Sud-Ouest), trafic dominé par Shanghai et le delta du Yangzi."},
   {t:"Détroit stratégique", m:"hg", s:["01"], d:"Passage maritime entre deux terres relativement proches, qui permet d'optimiser le flux maritime entre plusieurs espaces et qui dépend de la configuration naturelle du terrain (exemple : le détroit d'Ormuz)."},
   {t:"Corridor", m:"hg", s:["02"], d:"Espace étroit, terrestre ou maritime, qui relie deux zones stratégiques et concentre des flux intenses (transports, réseaux, marchandises)."},
@@ -3530,13 +3641,13 @@ const LEX = [
   {t:"Système normatif", m:"droit", s:["01"], d:"Ensemble de règles qui poussent les individus à adopter des conduites jugées justes, sous peine de sanctions : le droit, mais aussi la morale, les normes sociales, la religion, l'éthique."},
   {t:"Morale", m:"droit", s:["01","02"], d:"« Science du bien et du mal », qui exprime les valeurs d'une société à un moment donné ; sa transgression n'est sanctionnée que par la conscience, pas par un tribunal."},
   {t:"Droit objectif", m:"droit", s:["01"], d:"Le Droit, avec une majuscule : l'ensemble des règles qui régissent la vie en société dans un pays donné (ex. : le droit français)."},
-  {t:"Droits subjectifs", m:"droit", s:["01","02"], d:"Les prérogatives que le droit objectif reconnaît à une personne et que la puissance publique garantit (droit de propriété, droit à l'image).", note:"Définition générale : la leçon cite la notion sans la développer."},
+  {t:"Droits subjectifs", m:"droit", s:["01","02"], d:"Les prérogatives que le droit objectif reconnaît à une personne et que la puissance publique garantit (droit de propriété, droit à l'image)."},
   {t:"Droit privé et droit public", m:"droit", s:["01"], d:"Le droit privé règle les relations entre personnes privées (droit civil, commercial) ; le droit public, celles où intervient une personne publique (droit constitutionnel, administratif, budgétaire)."},
   {t:"Droit international privé et public", m:"droit", s:["01"], d:"Le droit international privé règle les situations entre particuliers touchant plusieurs pays (loi applicable, juge compétent) ; le droit international public règle les relations entre États."},
   {t:"Droit substantiel et droit processuel", m:"droit", s:["01"], d:"Le droit substantiel pose les règles de fond ; le droit processuel organise la procédure pour les appliquer (codes de procédure civile et pénale)."},
   {t:"Qualification juridique", m:"droit", s:["01"], d:"Traduire des faits dans les termes du droit : le droit est un « devoir être » général, le fait est la situation concrète."},
   {t:"Ordre public", m:"droit", s:["02"], d:"État social idéal fait de bon ordre, de sécurité, de salubrité et de tranquillité publiques, que l'État doit garantir.", note:"Composantes posées par l'article L2212-2 du CGCT ; le Conseil d'État y a ajouté la dignité humaine (1995)."},
-  {t:"Paix sociale", m:"droit", s:["02"], d:"État de concorde où les conflits se règlent par des règles communes et par le juge, non par la violence.", note:"Définition générale, à confronter à celle du cours."},
+  {t:"Paix sociale", m:"droit", s:["02"], d:"État de concorde où les conflits se règlent par des règles communes et par le juge, non par la violence."},
   {t:"Égalité en droits", m:"droit", s:["02"], d:"Tous ont les mêmes droits dès la naissance (DDHC 1789, DUDH 1948) : égalité juridique et politique, pas égalité des conditions sociales."},
   {t:"Solidarité", m:"droit", s:["02"], d:"Devoir de la société de porter secours à ceux qui manquent de ressources, sans contrepartie mais sous conditions de ressources (ex. : l'Aspa)."},
   {t:"Laïcité", m:"droit", s:["02"], d:"Principe qui repose sur la liberté de conscience, la séparation des institutions publiques et des religions, et l'égalité de tous devant la loi quelles que soient les convictions."},
@@ -3548,20 +3659,20 @@ const LEX = [
   {t:"Effet Joule", m:"es", s:["01"], d:"Échauffement des conducteurs parcourus par un courant, dû à leur résistance électrique : une des pertes de l'alternateur, avec les frottements mécaniques."},
   {t:"Ressources halieutiques", m:"hg", s:["03"], d:"Ressources vivantes des mers et océans exploitées par l'homme (poissons, crustacés, mollusques), par la pêche ou l'aquaculture."},
   {t:"Pêche industrielle", m:"hg", s:["03"], d:"Pêche pratiquée à grande échelle, avec de grands navires, souvent loin des côtes, tournée vers les marchés mondiaux."},
-  {t:"Aquaculture", m:"hg", s:["03"], d:"Élevage d'espèces aquatiques ; selon la FAO, elle fournit désormais plus de la moitié du poisson destiné à la consommation humaine.", note:"Définition générale, à confronter au cours."},
+  {t:"Aquaculture", m:"hg", s:["03"], d:"Élevage d'espèces aquatiques ; selon la FAO, elle fournit désormais plus de la moitié du poisson destiné à la consommation humaine."},
   {t:"Espèce invasive", m:"hg", s:["03"], d:"Espèce introduite hors de son aire d'origine, volontairement ou accidentellement (par exemple via les eaux de ballast ou un canal maritime), qui bouleverse l'écosystème local où elle s'installe. Le crabe bleu en Méditerranée en est un exemple."},
   {t:"Aire marine protégée (AMP)", m:"hg", s:["03"], d:"Espace maritime délimité où les activités humaines sont réglementées ou interdites pour préserver les écosystèmes marins, parfois tout en organisant certains usages (recherche, tourisme encadré, droits des populations autochtones)."},
   {t:"Accord BBNJ", m:"hg", s:["03"], d:"Accord international (Biodiversity Beyond National Jurisdiction) qui permet de déployer des outils de conservation en haute mer, au-delà des eaux sous juridiction nationale."},
   {t:"CNUDM", m:"hg", s:["03"], d:"Convention des Nations unies sur le droit de la mer, cadre juridique mondial qui fixe les droits et obligations des États en mer (zones économiques exclusives, eaux internationales, etc.)."},
   {t:"Facteurs sociodémographiques", m:"ses", s:["02"], d:"L'âge et la position dans le cycle de vie, la composition familiale, le genre et le lieu de résidence ; ils s'ajoutent aux facteurs socio-économiques (PCS, revenu, diplôme) pour expliquer la stratification."},
   {t:"Croissance économique", m:"ses", s:["04"], d:"Augmentation des richesses (de la production) réalisées sur le territoire d'un pays, sur une longue période, mesurée par le produit intérieur brut (PIB)."},
-  {t:"Produit intérieur brut (PIB)", m:"ses", s:["04"], d:"Indicateur qui mesure la valeur de la production réalisée sur le territoire national au cours d'une période donnée, en général un an.", note:"Définition générale, à confronter au cours."},
+  {t:"Produit intérieur brut (PIB)", m:"ses", s:["04"], d:"Indicateur qui mesure la valeur de la production réalisée sur le territoire national au cours d'une période donnée, en général un an."},
   {t:"Facteurs de production", m:"ses", s:["04"], d:"Ressources combinées pour produire des biens et des services, notamment le facteur travail et le facteur capital."},
   {t:"Productivité globale des facteurs (PGF)", m:"ses", s:["04"], d:"Mesure l'efficacité des facteurs de production, c'est-à-dire la quantité produite par chaque facteur de production. Son accroissement est, avec l'accumulation des facteurs de production, l'une des deux sources de la croissance économique."},
   {t:"Économie d'échelle", m:"ses", s:["04"], d:"Baisse du coût unitaire de production lorsque la quantité produite augmente, la plupart des coûts de production restant fixes quel que soit le volume produit."},
   {t:"Cycle de vie", m:"ses", s:["02"], d:"Étapes de la vie (célibat, couple, famille, veuvage) et modes de vie qui y sont associés."},
   {t:"Composition familiale", m:"ses", s:["02"], d:"Forme de la famille, taille de la famille et place dans la fratrie ; elle crée des inégalités de niveau de vie (un couple a en général un niveau de vie plus élevé qu'une famille monoparentale)."},
-  {t:"Tertiarisation", m:"ses", s:["02"], d:"Hausse de la part du secteur tertiaire (les services : commerce, santé, éducation, administration, banque…) dans l'emploi et la production, au détriment de l'agriculture et de l'industrie.", note:"Notée « à définir » en cours : définition générale, à confronter au cours."},
+  {t:"Tertiarisation", m:"ses", s:["02"], d:"Hausse de la part du secteur tertiaire (les services : commerce, santé, éducation, administration, banque…) dans l'emploi et la production, au détriment de l'agriculture et de l'industrie."},
   /* HGGSP, étude conclusive États-Unis (fiche 03) */
   {t:"Anthropocentrisme", m:"hggsp", s:["03"], d:"Mettre les intérêts humains au centre."},
   {t:"Préservationnisme", m:"hggsp", s:["03"], d:"Camp de John Muir, pour qui la nature a une valeur en elle-même, indépendamment de l'homme ; on sauvegarde les espaces sauvages en limitant leur transformation (à Yosemite, seuls loisirs et visites sont autorisés)."},
@@ -3573,14 +3684,14 @@ const LEX = [
   {t:"Fédéralisme et gouvernance à plusieurs niveaux", m:"hggsp", s:["03"], d:"Compétences partagées entre Washington et les cinquante États. Avec le Clean Air Act, l'EPA fixe les normes nationales de qualité de l'air et les États élaborent les plans pour les respecter ; le National Park Service gère les parcs nationaux, les États leurs parcs d'État ; les nations autochtones ont des compétences propres sur leurs réserves."},
   {t:"Justice environnementale", m:"hggsp", s:["03"], d:"Répartir équitablement les risques."},
   {t:"Lobbying", m:"hggsp", s:["03"], d:"Pressions exercées sur les responsables politiques pour influencer leurs décisions (définition du professeur) ; pratiqué par les associations écologistes comme par les entreprises, y compris dans les sommets internationaux."},
-  {t:"Greenwashing", m:"hggsp", s:["03"], d:"Communication qui donne une image écologique trompeuse. Exemples du cours : Coca-Cola, premier mécène privé de la COP27 et plus gros émetteur de déchets plastiques ; Patagonia, accusée de survendre son action.", note:"Définition générale, à confronter au cours."},
+  {t:"Greenwashing", m:"hggsp", s:["03"], d:"Communication qui donne une image écologique trompeuse. Exemples du cours : Coca-Cola, premier mécène privé de la COP27 et plus gros émetteur de déchets plastiques ; Patagonia, accusée de survendre son action."},
   {t:"Déni climatique", m:"hggsp", s:["03"], d:"Remise en cause de la réalité du changement climatique, de son origine anthropique ou de ses effets négatifs. On préfère « négateur du changement climatique » à « climatosceptique », car leur scepticisme est sélectif, à l'inverse de la démarche scientifique (critique, falsifiabilité). Il s'appuie aussi sur le complotisme (Trump présente la science du climat et l'Accord de Paris comme un complot favorable à l'industrie chinoise)."},
   {t:"Unilatéralisme, souverainisme", m:"hggsp", s:["03"], d:"Agir pour favoriser les États-Unis sans tenir compte des intérêts des partenaires ; défendre les intérêts nationaux, y compris au détriment du droit international (exemple : l'Inflation Reduction Act)."},
   {t:"Polarisation partisane", m:"hggsp", s:["03"], d:"La politique climatique internationale alterne selon les présidents démocrates ou républicains, mais certaines décisions dépassent ce clivage (Kyoto)."},
   {t:"Nature writing", m:"hggsp", s:["03"], d:"Genre littéraire dont Walden est le prototype ; la nature y mérite l'attention pour elle-même, douée d'une valeur « intrinsèque » (Thoreau), contre les traditions anthropocentrées."},
   /* SES, chapitre 3 (fiche 05) */
   {t:"Commerce international", m:"ses", s:["05"], d:"Échange de biens et services entre les pays : exportation (vente à l'étranger) et importation (achat à l'étranger)."},
-  {t:"Solde commercial", m:"ses", s:["05"], d:"Exportations moins importations. Positif, il s'agit d'un excédent commercial ; négatif, d'un déficit commercial.", note:"Définition générale du déficit, à confronter au cours."},
+  {t:"Solde commercial", m:"ses", s:["05"], d:"Exportations moins importations. Positif, il s'agit d'un excédent commercial ; négatif, d'un déficit commercial."},
   {t:"Avantage comparatif (Ricardo)", m:"ses", s:["05"], d:"Selon David Ricardo, un pays doit se spécialiser dans la production pour laquelle son coût est le moins important par rapport à ses autres productions. Exemple du cours : l'Angleterre se spécialise dans les draps, le Portugal dans le vin."}
 ];
 
@@ -3604,7 +3715,7 @@ function viewLexique(root){
   const count = el("p", {class:"k muted lx-count", "aria-live":"polite"});
   const list = el("div", {class:"lx-list"});
   sec.append(el("div", {class:"lx-bar"}, el("label", {class:"lx-search"}, svg('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.6"/></svg>'), input), filt, count), list,
-    el("p", {class:"muted lx-foot"}, "Les définitions sont reprises des fiches, sans ajout. Celles marquées d'une note sont des définitions générales ou à confirmer : en cas de doute, la parole du professeur prime."));
+    el("p", {class:"muted lx-foot"}, "Les définitions sont reprises des fiches, sans ajout."));
 
   let mat = "all";
   const renderFilt = () => {
@@ -3662,7 +3773,11 @@ let lxCleanup = null;
 /* ---------- Routeur avec transition ---------- */
 const view = $("#view");
 let ctx = null, mmCtx = null, first = true;
-function routeKey(){ const h = location.hash.replace("#", ""); return ORDER.includes(h) || ["seance", "notes", "lexique"].includes(h) ? h : "accueil"; }
+function routeParts(){ const [a, b] = location.hash.replace("#", "").split("/"); return [a, b ? decodeURIComponent(b) : null]; }
+function routeKey(){ const h = routeParts()[0]; return ORDER.includes(h) || ["seance", "notes", "lexique"].includes(h) ? h : "accueil"; }
+/* #ses/ses4 : un chapitre précis. Sur téléphone il a sa propre page ; sur ordinateur, la matière s'ouvre sur ce chapitre déplié. */
+function routeCh(){ const [a, b] = routeParts(); return ORDER.includes(a) && b && (CHAPITRES[a] || []).some(c => c.k === b) ? b : null; }
+const SCR = {}; let lastRoute = null;
 function build(k){
   if (ctx) { ctx.revert(); ctx = null; } if (mmCtx) { mmCtx.revert(); mmCtx = null; }
   if (ST) { ST.getAll().forEach(t => t.kill()); ST.clearScrollMemory(); }
@@ -3678,20 +3793,26 @@ function build(k){
   openSpe(false); markTabs(k); openSheet(false);
   const cur = $(`#links a[data-r="${k}"]`) || (onSpe ? speBtn : null); if (cur) cur.scrollIntoView({block:"nearest", inline:"center"});
   document.title = k === "accueil" ? "Terminale D" : (k === "seance" ? "Séance" : k === "notes" ? "Mes notes" : k === "lexique" ? "Lexique" : SUBJ[k].short) + " · Terminale D";
+  if (MOB.matches && SUBJ[k] && routeCh()) { const c = (CHAPITRES[k] || []).find(x => x.k === routeCh()); if (c) document.title = c.n + " · " + SUBJ[k].short + " · Terminale D"; }
   if (MOTION) { ctx = G.context(() => { const r = animate(); if (r && r.revert) mmCtx = r; }); ST.clearScrollMemory(); requestAnimationFrame(() => { ST.clearScrollMemory(); ST.refresh(); window.scrollTo(0, 0); ST.update(); }); }
   else animate();
 }
 /* Lien direct vers un chapitre d'une matière (depuis la page Séance) : la matière s'ouvre,
    puis le chapitre demandé se déplie et vient en haut de l'écran. */
 let GO_CH = null;
-function goChap(k, ch){ GO_CH = ch; if (routeKey() === k) jumpChap(); else location.hash = k; }
+function goChap(k, ch){ location.hash = k + "/" + ch; }
 function jumpChap(){
   if (!GO_CH) return; const id = GO_CH; GO_CH = null;
   setTimeout(() => { const d = document.getElementById("ch-" + id); if (!d) return; d.open = true; if (ST) ST.refresh(); d.scrollIntoView({behavior:"auto", block:"start"}); }, 160);
 }
 function go(){
-  const k = routeKey();
-  if (first || !MOTION) { first = false; build(k); window.scrollTo(0, 0); jumpChap(); return; }
+  const k = routeKey(), ch = routeCh(), prev = lastRoute; lastRoute = {k, ch};
+  /* Sur ordinateur, #matière/chapitre ouvre la matière et déplie le chapitre. Si on reste sur la même matière, pas de rechargement. */
+  if (ch && !MOB.matches) { GO_CH = ch; if (prev && prev.k === k && !first) { jumpChap(); return; } }
+  if (!ch && prev && prev.k === k && !prev.ch && !first) return;
+  const back = MOB.matches && prev && prev.k === k && prev.ch && !ch && SCR[k] != null;
+  const after = () => { window.scrollTo(0, 0); jumpChap(); if (back) requestAnimationFrame(() => window.scrollTo(0, SCR[k])); };
+  if (first || !MOTION) { first = false; build(k); after(); return; }
   const c = $("#curtain"), label = $("#curtain-t");
   c.style.setProperty("--c", k === "accueil" || k === "seance" || k === "notes" || k === "lexique" ? "var(--ink)" : `var(--${k})`);
   label.textContent = k === "accueil" ? "Terminale D" : k === "seance" ? "Séance" : k === "notes" ? "Mes notes" : k === "lexique" ? "Lexique" : SUBJ[k].big;
@@ -3699,7 +3820,7 @@ function go(){
     .set(c, {transformOrigin:"bottom"})
     .to(c, {scaleY:1, duration:MOB.matches ? .28 : .55, ease:"expo.inOut"})
     .to(label, {opacity:1, duration:MOB.matches ? .1 : .2}, "-=.15")
-    .add(() => { build(k); window.scrollTo(0, 0); view.focus({preventScroll:true}); jumpChap(); })
+    .add(() => { build(k); view.focus({preventScroll:true}); after(); })
     .set(c, {transformOrigin:"top"})
     .to(label, {opacity:0, duration:MOB.matches ? .1 : .2}, MOB.matches ? "+=.02" : "+=.15")
     .to(c, {scaleY:0, duration:MOB.matches ? .3 : .65, ease:"expo.inOut"}, "-=.05");
